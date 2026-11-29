@@ -6,10 +6,12 @@ confidence-level
 critical-value
 margin-of-error
 example
+populations-and-samples
 population
 sample
 parameter
 statistic
+inferential-statistics
 sample-mean
 standard-deviation
 sampling-distributions
