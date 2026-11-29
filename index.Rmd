@@ -7,6 +7,9 @@ output:
   bookdown::gitbook:
     split_by: "chapter"
 ---
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+```
 
 # How to use this site {#instructions}
 

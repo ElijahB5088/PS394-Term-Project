@@ -109,3 +109,17 @@ A picture, plot, or description of the values a variable takes and how often eac
 ### Normal distribution {#normal-distribution}
 
 A bell-shaped distribution that is symmetrical around its mean. Half of its values should be on either side of the mean. The standard normal distribution (z-distribution) has a mean of 0 and a <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> of 1. A <span style="background-color:#fff3a3;">[sampling distribution](#sampling-distribution)</span> is close to normal, and will become more normal the larger the sample size, which is why a normal distribution is used to build <span style="background-color: #fff3a3;">[confidence intervals](#confidence-interval)</span>.
+
+## Reading graphs
+
+### Histogram {#histogram}
+
+A graph that shows the <span style="background-color: #fff3a3;">[distribution](#distribution)</span> of one variable. The values are split into ranges, and the height of each bar shows how many values are in that range. The bars are always touching unlike a <span style="background-color: #fff3a3;">[bar chart](#bar-chart)</span>, because the scale is continuous.
+
+### Bar Chart {#bar-chart}
+
+A graph that compares different categories. Each bar's height shows a count for that category, such as the mean of each group. The bars have gaps between them because the categories are separate. Do not mix up a <span style="background-color: #fff3a3;">[bar chart](#bar-chart)</span> and a <span style="background-color: #fff3a3;">[histogram](#histogram)</span>.
+
+### Error Bars {#error-bars}
+
+Lines that extend above and below a point or bar to show a range. When they show a 95% <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span>, the ends of each line are the upper and lower limits of the interval. Check the label because <span style="background-color: #fff3a3;">[error bars](#error-bars)</span> are also sometimes used to show the <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> or the <span style="background-color: #fff3a3;">[standard error](#standard-error)</span>, and those mean very different things.
