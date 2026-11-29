@@ -6,7 +6,7 @@ Every <span style="background-color: #fff3a3;">**highlighted term**</span> on th
 
 ### Confidence interval {#confidence-interval}
 
-**In short.** A confidence interval is a range of values that comes from a sample. It is used to estimate an unknown value in the population, like the population mean. the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> is written with a minimum and then a maximum, such as "11.0 to 13.0". It always comes with a <span style="background-color: #fff3a3;">[confidence level](#confidence-level)</span>, such as 95%.
+**In short.** A confidence interval is a range of values that comes from a sample. It is used to estimate an unknown value in the <span style="background-color: #fff3a3;">[population](#population)</span>, like the population mean. the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> is written with a minimum and then a maximum, such as "11.0 to 13.0". It always comes with a <span style="background-color: #fff3a3;">[confidence level](#confidence-level)</span>, such as 95%.
 
 **What "confident" really means** The confidence is about the *method* used to build the interval, not about any one interval. Here is what it really means:
 
@@ -19,21 +19,41 @@ Every <span style="background-color: #fff3a3;">**highlighted term**</span> on th
 
 ### Confidence Level {#confidence-level}
 
+The percentage of intervals that would contain the true population value if the study was repeated many times with the same method. This level is chosen by the researcher and is the counterpart of the <span style="background-color: #fff3a3;">[critical value](#critical-value)</span> (α), the <span style="background-color:fff3a3;">[confidence level](#confidence-level)</span> is usually 95% or 99%.
+
+### Critical Value {#critical-value}
+
+The critical value is a cutoff point on a <span style="background-color:#fff3a3">[distribution](#distribution)</span> that denotes the bounds of the rejection region in null hypothesis significance testing. It also sets the margin of error in a <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span>, an α of .05 would equate to a <span style="background-color: #fff3a3;">[confidence level](#confidence-level)</span> of 95% and an α of .01 would be a <span style="background-color: #fff3a3;">[confidence level](#confidence-level)</span> of 99% respectively.
+
 ### Margin of Error {#margin-of-error}
+
+How far the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> reaches above or below the <span style="background-color: #fff3a3;">[sample mean](#sample-mean)</span>. It is half the width of the confidence interval. Since in a normal distribution 95% of all data will fall within 1.96 (critical Z-score) <span style="background-color: #fff3a3;">[standard deviations](#standard-deviation)</span> of the mean, for a mean 1.96 is multiplied by the <span style="background-color: #fff3a3;">[standard error](#standard-error)</span>.
+
+#### Example
+
+Suppose 100 students report studying for a mean of 12 hours per week with a <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> of 5 hours. The standard error would be 5 divided by the square root of 100, which is .5.
+
+$$\text{standard error} = \frac{\text{SD}}{\sqrt{\text{n}}}= \frac{5}{10} = 0.5$$
+
+The margin of error would be about 1.96 multiplied by 0.5, which is 0.98
+
+$$\text{margin of error} = 1*\text{SD} = 1.96*0.5 = 0.98$$
+
+Therefore the 95% confidence interval is about 11.02 to 12.98 hours. (This example used a normal distribution, but with small sample sizes the multiplier is taken from the t-distribution).
 
 ### Population {#population}
 
-The complete set of people, events or items that a study is about. We can typically never draw conclusions about a population, which is why we take <span style="background-color: #fff3a3;">[samples](#sample)</span>. This limitation is the main reason our statistics are <span style="background-color: #fff3a3;">[inferential](#inferential-statistics)</span>
+The complete set of people, events or items that a study is about. We can typically never draw conclusions about a <span style="background-color: #fff3a3;">[population](#population)</span>, which is why we take <span style="background-color: #fff3a3;">[samples](#sample)</span>. This limitation is the main reason our statistics are <span style="background-color: #fff3a3;">[inferential](#inferential-statistics)</span>
 
 ### Sample {#sample}
 
 Samples are a small subset of a larger set of data, that larger set being the <span style="background-color: #fff3a3;">[population](#population)</span>. The sample results allow us to draw inferences about the <span style="background-color: #fff3a3;">[population](#population)</span>. Confidence intervals assume the sample was chosen at random (called probability sampling), so that every member of the <span style="background-color: #fff3a3;">[population](#population)</span> had a fair chance of being picked. Without random sampling the results would not be generalizable to the <span style="background-color: #fff3a3;">[population](#population)</span>, and therefore not usable in <span style="background-color: #fff3a3;">[inferential statistics](#inferential-statistics)</span>.  
 
-###Parameter {#parameter}
+### Parameter {#parameter}
 
 A **parameter** is a number that describes a whole <span style="background-color: #fff3a3;">[population](#population)</span>, such as the population mean (written μ). It is fixed but usually unknown.
 
-###Statistic {#statistic}
+### Statistic {#statistic}
 
 A **statistic** is a number calculated from a <span style="background-color: #fff3a3;">[sample](#sample)</span>, such as the sample mean (written x̄). We can see it, but it changes from sample to sample.
 
@@ -51,10 +71,35 @@ A measure of how spread out the individual values are around the mean. A <span s
 
 ### Sampling distribution {#sampling-distribution}
 
+The distribution of a statistic across all possible random samples of the same size from the same <span style="background-color: #fff3a3;">[population](#population)</span>. Think of it like a hypothetical, what would we see if we ran the study over and over again? In real research one will never get the actual answer, because a researcher will typically run the study once, but we can simulate this using computer software. Its centre is at the population mean (when using sample mean) and its spread is measured by <span style="background-color: #fff3a3;">[standard error](#standard-error)</span> 
+
+
 ### Standard error {#standard-error}
+
+An estimate of the  <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> of a  <span style="background-color: #fff3a3;">[sampling distribution](#sampling-distribution)</span>. For a sample mean, it's the  <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span>(SD) divided by the square root of the sample size (n). 
+
+$$\text{standard error} = \frac{\text{SD}}{\sqrt{\text{n}}}$$
+
+This is not the <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span>. The  <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> describes the spread of *individual scores* and not the spread of *sample means*.
 
 ### Sampling distribution vs. sample mean {#sampling-vs-sample-mean}
 
+These two terms are easy to mix up. The sample mean is one score. The sampling distribution is the whole pile of sample means you could possibly get from the study.
+
+| | Sample mean | Sampling distribution of the mean |
+|:--|:--|:--|
+| **What is it?** | One number | A whole distribution of many sample means |
+| **Where does it come from?** | Actual sample | All possible samples of the same size (simulated) |
+|**Do you see it in a real study?**| Yes | No, it is theoretical |
+|**Does it change?**| Yes, differs from sample to sample | No, the shape is set by <span style="background-color: #fff3a3;">[population](#population)</span> and sample size|
+|**How is the spread measured?**| One number, has no spread| Measured by the <span style="background-color: #fff3a3;">[standard error](#standard-error)</span> |
+
+A confidence interval uses both a  <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span>  and a sample mean. It takes where the one sample mean landed, and uses the spread of the <span style="background-color: #fff3a3;">[sampling distribution](#sampling-distribution)</span> to confidently reject or fail to reject the null hypothesis.
+
 ### Distribution {#distribution}
 
+A picture, plot, or description of the values a variable takes and how often each one occurs. A histogram is a commonly used frequentist way to show a distribution, but there are many different forms a distribution can take.
+
 ### Normal distribution {#normal-distribution}
+
+A bell-shaped distribution that is symmetrical around its mean. Half of its values should be on either side of the mean. The standard normal distribution (z-distribution) has a mean of 0 and a <span style="background-color: #fff3a3;">[standard deviation](standard-deviation)</span> of 1. A <span style="background-color:#fff3a3;">[samping distribution](#sampling-distribution)</span> is close to normal, and will become more normal the larger the sample size, which is why a normal distribution is used to build <span style="background-color: #fff3a3;">[confidence intervals](#confidence-intervals)</span>.

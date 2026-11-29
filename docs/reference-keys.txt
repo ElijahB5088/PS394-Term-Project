@@ -3,9 +3,13 @@ glossary
 the-big-idea
 confidence-interval
 confidence-level
+critical-value
 margin-of-error
+example
 population
 sample
+parameter
+statistic
 sample-mean
 standard-deviation
 sampling-distributions
