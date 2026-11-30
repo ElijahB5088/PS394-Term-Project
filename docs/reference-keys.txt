@@ -20,7 +20,14 @@ standard-error
 sampling-vs-sample-mean
 distribution
 normal-distribution
+reading-graphs
+histogram
+bar-chart
+error-bars
 misconceptions
+fundamental-confidence-fallacy
+the-trivial-interval
+precision-fallacy
+likelihood-fallacy
 interactive
 references
-section

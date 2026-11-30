@@ -4,7 +4,7 @@ Every <span style="background-color: #fff3a3;">**highlighted term**</span> on th
 
 ## The big idea
 
-### Confidence interval {#confidence-interval}
+### Confidence Interval {#confidence-interval}
 
 **In short.** A confidence interval is a range of values that comes from a sample. It is used to estimate an unknown value in the <span style="background-color: #fff3a3;">[population](#population)</span>, like the population mean. The <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> is written with a minimum and then a maximum, such as "11.0 to 13.0". It always comes with a <span style="background-color: #fff3a3;">[confidence level](#confidence-level)</span>, such as 95%.
 
