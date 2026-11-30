@@ -57,15 +57,15 @@ How far the <span style="background-color: #fff3a3;">[confidence interval](#conf
 
 #### Example
 
-Suppose 100 students report studying for a mean of 12 hours per week with a <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> of 5 hours. The standard error would be 5 divided by the square root of 100, which is .5.
+Suppose 100 students report studying for a mean of 12 hours per week with a <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> of 5 hours. The <span style="background-color: #fff3a3;">[standard error](#standard-error)</span> would be 5 divided by the square root of 100, which is .5.
 
 $$\text{Standard Error} = \frac{\text{SD}}{\sqrt{n}} = \frac{5}{10} = 0.5$$
 
-The margin of error would be about 1.96 multiplied by 0.5, which is 0.98
+The <span style="background-color: #fff3a3;">[margin of error](#margin-of-error)</span> would be about 1.96 multiplied by 0.5, which is 0.98
 
 $$\text{Margin of Error} = \text{Critical Z value}\times\text{Standard Error} = 1.96\times0.5 = 0.98$$
 
-Therefore the 95% confidence interval is about 11.02 to 12.98 hours. (This example used a normal distribution, but with small sample sizes the multiplier is taken from the t-distribution).
+Therefore the 95% <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> is about 11.02 to 12.98 hours. (This example used a normal distribution, but with small sample sizes the multiplier is taken from the t-distribution).
 
 ## Populations and samples
 
@@ -130,11 +130,11 @@ A confidence interval uses both a  <span style="background-color: #fff3a3;">[sta
 
 ### Distribution {#distribution}
 
-A picture, plot, or description of the values a variable takes and how often each one occurs. A histogram is a commonly used method to show a distribution, but there are many different forms a distribution can take.
+A picture, plot, or description of the values a variable takes and how often each one occurs. A <span style="background-color: #fff3a3;">[histogram](#histogram)</span> is a commonly used method to show a distribution, but there are many different forms a distribution can take.
 
 ### Normal distribution {#normal-distribution}
 
-A bell-shaped distribution that is symmetrical around its mean. Half of its values should be on either side of the mean. The standard normal distribution (z-distribution) has a mean of 0 and a <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> of 1. A <span style="background-color:#fff3a3;">[sampling distribution](#sampling-distribution)</span> is close to normal, and will become more normal the larger the sample size, which is why a normal distribution is used to build <span style="background-color: #fff3a3;">[confidence intervals](#confidence-interval)</span>.
+A bell-shaped <span style="background-color: #fff3a3;">[distribution](#distribution)</span> that is symmetrical around its mean. Half of its values should be on either side of the mean. The standard normal distribution (z-distribution) has a mean of 0 and a <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> of 1. A <span style="background-color:#fff3a3;">[sampling distribution](#sampling-distribution)</span> is close to normal, and will become more normal the larger the sample size, which is why a normal distribution is used to build <span style="background-color: #fff3a3;">[confidence intervals](#confidence-interval)</span>.
 
 ## Reading graphs
 
