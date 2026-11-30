@@ -1,7 +1,0 @@
-# References
-Lane, D. M., Scott, D., Hebl, M., Guerra, R., Osheron, D., Zimmer, H. (2022). _Online Statistics Education: A Multimedia Course of Study_ (http://onlinestatbook.com/). Rice University
-
-Morey, R.D., Hoekstra, R., Rouder, J.N. _et al._ The fallacy of placing confidence in confidence intervals. _Psychon Bull Rev 23_, 103–123 (2016). https://doi-org.libproxy.wlu.ca/10.3758/s13423-015-0947-8
-
-Greenwood, M. C. (2022). _Intermediate Statistics with R_  (https://scholarworks.montana.edu/server/api/core/bitstreams/9115b7a6-6095-42d8-88ec-e72562a56cfa/content). Montana State University
-<!-- This is a comment.. Don't forged -->

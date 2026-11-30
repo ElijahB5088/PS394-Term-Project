@@ -1,12 +1,14 @@
 ---
 title: "Understanding Confidence Intervals"
-author: "Elijah Brooks & Paul Shteinbok" 
-date: "2026-11-30"
+author: "Elijah Brooks & Paul Shteinbok"
 site: bookdown::bookdown_site
-output: 
+output:
   bookdown::gitbook:
-    split_by: "chapter"
+    split_by: "section"
+    df_print: paged
+date: "2026-11-30"
 ---
+
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 ```
@@ -21,3 +23,350 @@ knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
 
 Work through the pages in order using the sidebar or the arrows at the bottom.
 Check out <span style="background-color: #fff3a3;">highlighted words!</span> They take you to the <span style="background-color: #fff3a3;">[Glossary](#glossary)!</span>
+
+# Glossary {#glossary}
+
+Every <span style="background-color: #fff3a3;">**highlighted term**</span> on this site links back to a term somewhere on this page. 
+
+## The big idea
+
+### Confidence Interval {#confidence-interval}
+
+**In short.** A confidence interval is a range of values that comes from a sample. It is used to estimate an unknown value in the <span style="background-color: #fff3a3;">[population](#population)</span>, like the population mean. The <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> is written with a minimum and then a maximum, such as "11.0 to 13.0". It always comes with a <span style="background-color: #fff3a3;">[confidence level](#confidence-level)</span>, such as 95%.
+
+**What "confident" really means.** The confidence is about the *method* used to build the interval, not about any one interval. Here is what it really means.
+
+1. **There is one true value.** Somewhere in the <span style="background-color: #fff3a3;">[population](#population)</span> there is a real value we want to know, such as the average hours of sleep for all students at a university. It is fixed, but we cannot see it, because we cannot measure everyone.
+2. **Take one sample and build an interval.** We collect a random <span style="background-color: #fff3a3;">[sample](#sample),</span> calculate the <span style="background-color: #fff3a3;">[sample mean](#sample-mean)</span>, then add and subtract the <span style="background-color: #fff3a3;">[margin of error](#margin-of-error)</span> that gives us just one interval.
+3. **Imagine repeating those steps.** Imagine we take a new <span style="background-color: #fff3a3;">[sample](#sample),</span> and repeat the exact same steps. The people would be different in a new sample, so the <span style="background-color: #fff3a3;">[sample mean](#sample-mean)</span> should be a little different, same goes for the newly calculated interval.
+4. **Repeat the steps.** Actually repeat the steps hundreds of times, leaving you with hundreds of intervals. Most of the <span style="background-color: #fff3a3;">[intervals](#confidence-interval)</span> will contain the true value, only a few would miss it and that can be chalked up to bad luck in who happened to be sampled. 
+5. **The confidence level is the percentage of correct hits from that pile of intervals.** A 95% <span style="background-color: #fff3a3;">[confidence level](#confidence-level)</span> means the method used to build the interval was built so that around 95 intervals out of 100 intervals completed contain the true value. This means about 5 would miss. (The reason this complicated pattern is predictable is the <span style="background-color: #fff3a3;">[sampling distribution](#sampling-distribution).</span>)
+6. **We only get one interval in real life scenarios.** In day to day statistics we will not have done all 100 sample draws, which means we are not sure if our interval is one of the 95 hits or one of the 5 misses. The 95% represents how often the *method* works, to put it another way **before** any data collection is done our CI will have a 95% chance of containing the true value. **After** collection it becomes a 0% or 100% chance that it captured the true value, we don't know for certain if it is or isn't.
+
+### Confidence Level {#confidence-level}
+
+The percentage of intervals that would contain the true population value if the study was repeated many times with the same method. The researcher chooses it, and it is tied to the <span style="background-color: #fff3a3;">[critical value](#critical-value)</span> through α. The <span style="background-color:#fff3a3;">[confidence level](#confidence-level)</span> = 1 - α. 95% is most common, but it is a choice.
+
+### Critical Value {#critical-value}
+
+The critical value is a cutoff point on a <span style="background-color:#fff3a3">[distribution](#distribution)</span> that denotes the bounds of the rejection region in null hypothesis significance testing. It also sets the margin of error in a <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span>, an α of .05 would equate to a <span style="background-color: #fff3a3;">[confidence level](#confidence-level)</span> of 95% and an α of .01 would be a <span style="background-color: #fff3a3;">[confidence level](#confidence-level)</span> of 99% respectively.
+
+### Margin of Error {#margin-of-error}
+
+How far the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> reaches above or below the <span style="background-color: #fff3a3;">[sample mean](#sample-mean)</span>. It is half the width of the confidence interval. In a normal sampling distribution, 95% of sample means fall within 1.96 <span style="background-color: #fff3a3;">[standard errors](#standard-error)</span> of the population mean, so for a 95% interval the margin of error is 1.96 times the <span style="background-color: #fff3a3;">[standard error](#standard-error)</span>.
+
+#### Example
+
+Suppose 100 students report studying for a mean of 12 hours per week with a <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> of 5 hours. The standard error would be 5 divided by the square root of 100, which is .5.
+
+$$\text{Standard Error} = \frac{\text{SD}}{\sqrt{n}} = \frac{5}{10} = 0.5$$
+
+The margin of error would be about 1.96 multiplied by 0.5, which is 0.98
+
+$$\text{Margin of Error} = \text{Critical Z value}\times\text{Standard Error} = 1.96\times0.5 = 0.98$$
+
+Therefore the 95% confidence interval is about 11.02 to 12.98 hours. (This example used a normal distribution, but with small sample sizes the multiplier is taken from the t-distribution).
+
+## Populations and samples
+
+### Population {#population}
+
+The complete set of people, events or items that a study is about. We can typically never measure an entire <span style="background-color: #fff3a3;">[population](#population)</span>, which is why we take <span style="background-color: #fff3a3;">[samples](#sample)</span>. This limitation is the main reason our statistics are <span style="background-color: #fff3a3;">[inferential](#inferential-statistics)</span>.
+
+### Sample {#sample}
+
+Samples are a small subset of a larger set of data, that larger set being the <span style="background-color: #fff3a3;">[population](#population)</span>. The sample results allow us to draw inferences about the <span style="background-color: #fff3a3;">[population](#population)</span>. Confidence intervals assume the sample was chosen at random (called probability sampling), so that every member of the <span style="background-color: #fff3a3;">[population](#population)</span> had a fair chance of being picked. Without random sampling the results would not be generalizable to the <span style="background-color: #fff3a3;">[population](#population)</span>, and therefore not usable in <span style="background-color: #fff3a3;">[inferential statistics](#inferential-statistics)</span>.  
+
+### Parameter {#parameter}
+
+A **parameter** is a number that describes a whole <span style="background-color: #fff3a3;">[population](#population)</span>, such as the population mean (written μ). It is fixed but usually unknown.
+
+### Statistic {#statistic}
+
+A **statistic** is a number calculated from a <span style="background-color: #fff3a3;">[sample](#sample)</span>, such as the sample mean (written x̄). We can see it, but it changes from sample to sample.
+
+A <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> uses a statistic to estimate a <span style="background-color: #fff3a3;">[parameter](#parameter)</span>.
+
+### Inferential statistics {#inferential-statistics}
+
+Methods that use data from a <span style="background-color: #fff3a3;">[sample](#sample)</span> to draw conclusions about a <span style="background-color: #fff3a3;">[population](#population)</span>. A confidence interval is one example.
+
+### Sample mean {#sample-mean}
+
+The "average" of the values in *one* sample. A mean is calculated by summing the scores together divided by the total number of scores. It is a single number, and it is our best guess at what the population mean looks like. Another sample would give a different sample mean. See also <span style="background-color: #fff3a3;">[sampling distribution vs. sample mean](#sampling-vs-sample-mean)</span>.
+
+### Standard deviation {#standard-deviation}
+
+A measure of how spread out the individual values are around the mean. A <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> that is close to zero means the data points sit close to the mean. A larger <span style="background-color: #fff3a3;">[SD](#standard-deviation)</span> means they are more varied and spread out.
+
+## Sampling distributions
+
+### Sampling distribution {#sampling-distribution}
+
+The distribution of a statistic across all possible random samples of the same size from the same <span style="background-color: #fff3a3;">[population](#population)</span>. Think of it like a hypothetical, what would we see if we ran the study over and over again? In real research one will never get the actual answer, because a researcher will typically run the study once, but we can simulate this using computer software. Its centre is at the population mean (when using sample mean) and its spread is measured by <span style="background-color: #fff3a3;">[standard error](#standard-error)</span>.
+
+
+### Standard error {#standard-error}
+
+An estimate of the  <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> of a  <span style="background-color: #fff3a3;">[sampling distribution](#sampling-distribution)</span>. For a sample mean, it's the  <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span>(SD) divided by the square root of the sample size (n). 
+
+$$\text{Standard Error} = \frac{\text{SD}}{\sqrt{n}}$$
+
+This is not the <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span>. The  <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> describes the spread of *individual scores* and not the spread of *sample means*.
+
+### Sampling distribution vs. sample mean {#sampling-vs-sample-mean}
+
+These two terms are easy to mix up. The sample mean is one score. The sampling distribution is the whole pile of sample means you could possibly get from the study.
+
+| | Sample mean | Sampling distribution of the mean |
+|:--|:--|:--|
+| **What is it?** | One number | A whole distribution of many sample means |
+| **Where does it come from?** | Actual sample | All possible samples of the same size (simulated) |
+|**Do you see it in a real study?**| Yes | No, it is theoretical |
+|**Does it change?**| Yes, differs from sample to sample | No, the shape is set by <span style="background-color: #fff3a3;">[population](#population)</span> and sample size|
+|**How is the spread measured?**| One number, has no spread| Measured by the <span style="background-color: #fff3a3;">[standard error](#standard-error)</span> |
+
+A confidence interval uses both a  <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span>  and a sample mean. It takes where the one sample mean landed, and uses the spread of the <span style="background-color: #fff3a3;">[sampling distribution](#sampling-distribution)</span> to say how far off it might be.
+
+### Distribution {#distribution}
+
+A picture, plot, or description of the values a variable takes and how often each one occurs. A histogram is a commonly used method to show a distribution, but there are many different forms a distribution can take.
+
+### Normal distribution {#normal-distribution}
+
+A bell-shaped distribution that is symmetrical around its mean. Half of its values should be on either side of the mean. The standard normal distribution (z-distribution) has a mean of 0 and a <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> of 1. A <span style="background-color:#fff3a3;">[sampling distribution](#sampling-distribution)</span> is close to normal, and will become more normal the larger the sample size, which is why a normal distribution is used to build <span style="background-color: #fff3a3;">[confidence intervals](#confidence-interval)</span>.
+
+## Reading graphs
+
+### Histogram {#histogram}
+
+A graph that shows the <span style="background-color: #fff3a3;">[distribution](#distribution)</span> of one variable. The values are split into ranges, and the height of each bar shows how many values are in that range. The bars are always touching unlike a <span style="background-color: #fff3a3;">[bar chart](#bar-chart)</span>, because the scale is continuous.
+
+### Bar Chart {#bar-chart}
+
+A graph that compares different categories. Each bar's height shows a count for that category, such as the mean of each group. The bars have gaps between them because the categories are separate. Do not mix up a <span style="background-color: #fff3a3;">[bar chart](#bar-chart)</span> and a <span style="background-color: #fff3a3;">[histogram](#histogram)</span>.
+
+### Error Bars {#error-bars}
+
+Lines that extend above and below a point or bar to show a range. When they show a 95% <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span>, the ends of each line are the upper and lower limits of the interval. Check the label because <span style="background-color: #fff3a3;">[error bars](#error-bars)</span> are also sometimes used to show the <span style="background-color: #fff3a3;">[standard deviation](#standard-deviation)</span> or the <span style="background-color: #fff3a3;">[standard error](#standard-error)</span>, and those mean very different things.
+
+# Common Misconceptions {#misconceptions}
+
+As we can see in the definition, <span style="background-color: #fff3a3;">[confidence intervals](#confidence-interval)</span> are a deceptively un-intuitive, and a seemingly reasonable assumption of what they actually tell us in estimating population parameters can jeopardize the reality of their estimate.
+The common mistakes in interpreting a <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> can be described in the following fallacies.
+
+
+### Fundamental Confidence Fallacy
+"If the probability of a random interval containing the <span style="background-color: #fff3a3;">[parameter](#parameter)</span> is $x$%, then the probability of a particular observed interval containing the <span style="background-color: #fff3a3;">[parameter](#parameter)</span> is also $x$%"
+**Rephrased**, "we can have $x$% confidence that the observed interval contains the <span style="background-color: #fff3a3;">[parameter](#parameter)</span>."
+
+**The Reasoning:** With a given sample, we can attain any of the possible confidence intervals. If 95% of all the possible confidence intervals contain the <span style="background-color: #fff3a3;">[parameter](#parameter)</span>, then it is the same as saying that we have a 95% chance that we have a confidence interval that **does** contain the <span style="background-color: #fff3a3;">[parameter](#parameter)</span>.
+
+**Where is the confusion?:** An attribute of the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> is that it has a fixed and unchanging chance of containing the <span style="background-color: #fff3a3;">[parameter](#parameter)</span>. That chance will be consistent **before** and **after** the data is observed. The following example shows how this element of the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> runs counter to our probabilistic reasoning.
+
+***In Reality:*** The <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> is a frequentist estimate rather than a measure of the chance that the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> contains the <span style="background-color: #fff3a3;">[parameter](#parameter)</span>. The interval will either contain the <span style="background-color: #fff3a3;">[parameter](#parameter)</span> (1) or not contain the <span style="background-color: #fff3a3;">[parameter](#parameter)</span> (0).
+To illustrate the distinction between frequentist estimation and probability, see the "trivial Interval example from Morey et al.(2016).
+
+#### *The Trivial Interval:* 
+"Consider the problem of estimating the mean of a continuous population with two independent observations, $y_1$ and $y_2$. If $y_1 > y_2$, we construct an confidence interval that contains all real numbers $(−∞, ∞)$; otherwise, we construct an empty confidence interval. The first interval is guaranteed to include the true value; the second is guaranteed not to. It is obvious that before observing the data, there is a 50% probability that any sampled interval will contain the true mean. After observing the data, however, we know definitively whether the interval contains the true value. Applying the pre-data probability of 50% to the post-data situation, where we know for certain whether the interval contains the true value, would represent a basic reasoning failure" (Morey et al., 2016).
+
+### Precision Fallacy
+"The width of a <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> relates to the precision of our knowledge of the parameter."
+**Rephrased**, "A narrower <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> corresponds to precise knowledge and a wider <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> corresponds to imprecise knowledge."
+
+**Where is the confusion?:** It seems intuitive to us that if a range of potential values is narrower, it means that we are more sure that each given value could be the <span style="background-color: #fff3a3;">[parameter](#parameter)</span>. After all, if there are less possible values for the <span style="background-color: #fff3a3;">[parameter](#parameter)</span> to be, it would mean that the margin of error is larger.
+
+***In Reality*** There is no necessary relationship between the size of the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> and the precision of an estimate. This misconception is once again rooted in a probabilistic understanding of the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span>. As we know, a <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> either will (1) or will not (0) contain the <span style="background-color: #fff3a3;">[parameter](#parameter)</span>. Since the width of the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> will not change the fact that the <span style="background-color: #fff3a3;">[parameter](#parameter)</span> either is or is not contained, the width will not change with the precision. 
+**In other words**, the <span style="background-color: #fff3a3;">[parameter](#parameter)</span> either does or does not lie within the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span>, regardless of how wide or narrow the interval is.
+
+### Likelihood Fallacy
+"The <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> will contain the more likely values of the parameter."
+**Rephrased**, "the values within the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> are more likely to be the <span style="background-color: #fff3a3;">[parameter](#parameter)</span> than those outside the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span>."
+
+**Where is the confusion?:** We are used to expecting a range that will contain a target value being centered on and surrounding the target value, and would apply this assumption with <span style="background-color: #fff3a3;">[confidence intervals](#confidence-interval)</span>. However, this assumes that the <span style="background-color: #fff3a3;">[parameter](#parameter)</span> is in or near the center of the range.
+
+***In Reality:*** A <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> will have a fixed *average* probability of containing the <span style="background-color: #fff3a3;">[parameter](#parameter)</span>, but that does not necessarily mean that the values within the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> are significant or representative of the <span style="background-color: #fff3a3;">[parameter](#parameter)</span>.
+**In other words**, we do not have any idea of *where* within the <span style="background-color: #fff3a3;">[confidence interval](#confidence-interval)</span> the <span style="background-color: #fff3a3;">[parameter](#parameter)</span> is, only that it is **within** $x$% of the intervals acquired. We thus do not know if it is closer to the center of the range or at one end of the range.
+
+# Interactive graphs {#interactive}
+
+On this page the graphs will respond to you. Drag the slider under each of the below graphs to change their <span style="background-color: #fff3a3;">[confidence level](glossary.html#confidence-level)</span> and watch what happens. (Each graph's title shows the exact values for the level you picked.)
+
+```{r libs}
+library(plotly)
+
+conf_levels <- c(50, 60, 70, 80, 90, 95, 99)
+start_at    <- which(conf_levels == 95)
+
+# Plotly numbers slider steps from 0, hence the - 1
+make_slider <- function(steps) {
+  list(list(
+    active       = start_at - 1,
+    currentvalue = list(prefix = "Confidence level: ", font = list(size = 16)),
+    pad          = list(t = 50),
+    steps        = steps
+  ))
+}
+
+# Margin of error for a mean
+half_width <- function(v, level) {
+  qt(1 - (1 - level / 100) / 2, df = length(v) - 1) * sd(v) / sqrt(length(v))
+}
+```
+
+## Normal distribution: what the confidence level covers {#normal-demo}
+
+This is a <span style="background-color:#fff3a3;">[normal distribution](glossary.html#normal-distribution)</span>, the bell shape that sample means follow. The horizontal axis counts how many <span style="background-color:#fff3a3;">[standard errors](glossary.html#standard-error)</span> a sample mean is from the true mean. The shaded middle area is the <span style="background-color:#fff3a3;">[confidence level](glossary.html#confidence-level)</span>. The edges of the shaded area are the <span style="background-color:#fff3a3;">[critical values](glossary.html#critical-value)</span>.
+
+```{r normal}
+x <- seq(-4, 4, length.out = 400)
+y <- dnorm(x)
+
+# 1.96 at the 95% level
+z_for <- function(level) qnorm(1 - (1 - level / 100) / 2)
+
+normal_title <- function(level) {
+  z <- z_for(level)
+  sprintf("%d%% of the area lies between %.2f and %.2f", level, -z, z)
+}
+
+# Trace 1 is the curve and is always visible. Each level adds one shaded trace,
+# and the slider switches between them.
+normal_plot <- plot_ly(height = 460) %>%
+  add_lines(x = x, y = y, line = list(color = "black", width = 2),
+            showlegend = FALSE, hoverinfo = "none")
+
+for (i in seq_along(conf_levels)) {
+  z  <- z_for(conf_levels[i])
+  xs <- seq(-z, z, length.out = 200)
+  normal_plot <- normal_plot %>% add_trace(
+    x = xs, y = dnorm(xs), type = "scatter", mode = "lines",
+    fill = "tozeroy", fillcolor = "rgba(123,45,142,0.30)",
+    line = list(width = 0), hoverinfo = "none",
+    visible = (i == start_at), showlegend = FALSE
+  )
+}
+
+normal_steps <- lapply(conf_levels, function(level) {
+  list(method = "update",
+       label  = paste0(level, "%"),
+       args   = list(list(visible = c(TRUE, conf_levels == level)),
+                     list("title.text" = normal_title(level))))
+})
+
+normal_plot %>%
+  layout(title   = list(text = normal_title(95)),
+         xaxis   = list(title = "Distance from the true mean (in standard errors)",
+                        range = c(-4, 4)),
+         yaxis   = list(title = "", showticklabels = FALSE),
+         sliders = make_slider(normal_steps)) %>%
+  config(displayModeBar = FALSE)
+```
+
+::: {.try-it}
+**Try it:** Slide from 50% up to 99%. What happens to the shaded area, and to the two cutoff values? The unshaded tails are the 5% (or 1%, or 50%) of sample means that land too far from the true mean, which is why those intervals miss it.
+:::
+
+## Histogram: where does the interval sit? {#histogram-demo}
+
+This is a <span style="background-color:#fff3a3;">[histogram](glossary.html#histogram)</span> of exam scores from one sample of 40 students. The purple line is the <span style="background-color:#fff3a3;">[sample mean](glossary.html#sample-mean)</span>, and the shaded band is the confidence interval for the mean.
+
+```{r histogram}
+set.seed(394)
+scores <- round(rnorm(40, mean = 72, sd = 10), 1)
+m <- mean(scores)
+
+ci_limits <- function(level) {
+  as.numeric(t.test(scores, conf.level = level / 100)$conf.int)
+}
+
+hist_shapes <- function(level) {
+  ci <- ci_limits(level)
+  list(
+    list(type = "rect", xref = "x", yref = "paper",
+         x0 = ci[1], x1 = ci[2], y0 = 0, y1 = 1,
+         fillcolor = "rgba(123,45,142,0.25)", line = list(width = 0)),
+    list(type = "line", xref = "x", yref = "paper",
+         x0 = m, x1 = m, y0 = 0, y1 = 1,
+         line = list(color = "#7b2d8e", width = 3))
+  )
+}
+
+hist_title <- function(level) {
+  ci <- ci_limits(level)
+  sprintf("%d%% confidence interval for the mean: %.1f to %.1f", level, ci[1], ci[2])
+}
+
+hist_steps <- lapply(conf_levels, function(level) {
+  list(method = "relayout",
+       label  = paste0(level, "%"),
+       args   = list(list(shapes = hist_shapes(level),
+                          "title.text" = hist_title(level))))
+})
+
+plot_ly(x = scores, type = "histogram", nbinsx = 12, height = 460,
+        marker = list(color = "#bdbdbd", line = list(color = "white", width = 1))) %>%
+  layout(title   = list(text = hist_title(95)),
+         shapes  = hist_shapes(95),
+         xaxis   = list(title = "Exam score"),
+         yaxis   = list(title = "Number of students"),
+         sliders = make_slider(hist_steps)) %>%
+  config(displayModeBar = FALSE)
+```
+
+::: {.try-it}
+**Try it:** Move the slider from 50% to 99%. What happens to the width of the band? Then compare the band with the spread of the bars. Does the interval cover most of the scores?
+:::
+
+## Bar chart: comparing two groups {#bar-demo}
+Two made-up study methods, 15 students each. Each bar is a group mean, and the black whiskers are <span style="background-color:#fff3a3;">[error bars](glossary.html#error-bars)</span> showing the confidence interval.
+
+```{r bars}
+set.seed(107)
+method_a <- round(rnorm(15, mean = 70, sd = 14), 1)
+method_b <- round(rnorm(15, mean = 78, sd = 14), 1)
+means    <- c(mean(method_a), mean(method_b))
+
+bar_title <- function(level) {
+  sprintf("Mean score by study method, with %d%% confidence intervals", level)
+}
+
+# One set of bars per level, each with its own error bars. The slider shows one at a time.
+bar_plot <- plot_ly(height = 460)
+for (i in seq_along(conf_levels)) {
+  level <- conf_levels[i]
+  bar_plot <- bar_plot %>% add_trace(
+    x = c("Method A", "Method B"), y = means, type = "bar",
+    marker  = list(color = c("#4c78a8", "#f58518")),
+    error_y = list(type = "data", symmetric = TRUE,
+                   array = c(half_width(method_a, level), half_width(method_b, level)),
+                   color = "black", thickness = 2, width = 8),
+    visible = (i == start_at), showlegend = FALSE
+  )
+}
+
+bar_steps <- lapply(conf_levels, function(level) {
+  list(method = "update",
+       label  = paste0(level, "%"),
+       args   = list(list(visible = conf_levels == level),
+                     list("title.text" = bar_title(level))))
+})
+
+bar_plot %>%
+  layout(title   = list(text = bar_title(95)),
+         yaxis   = list(title = "Mean exam score", range = c(0, 100)),
+         sliders = make_slider(bar_steps)) %>%
+  config(displayModeBar = FALSE)
+```
+
+::: {.try-it}
+**Try it:** At 50%, the whiskers of the two bars don't overlap. Slide up to 99%. At what level do they start to overlap? Does that mean the two methods stopped being different?
+:::
+
+# References
+Lane, D. M., Scott, D., Hebl, M., Guerra, R., Osheron, D., Zimmer, H. (2022). _Online Statistics Education: A Multimedia Course of Study_ (http://onlinestatbook.com/). Rice University
+
+Morey, R.D., Hoekstra, R., Rouder, J.N. _et al._ The fallacy of placing confidence in confidence intervals. _Psychon Bull Rev 23_, 103–123 (2016). https://doi-org.libproxy.wlu.ca/10.3758/s13423-015-0947-8
+
+Greenwood, M. C. (2022). _Intermediate Statistics with R_  (https://scholarworks.montana.edu/server/api/core/bitstreams/9115b7a6-6095-42d8-88ec-e72562a56cfa/content). Montana State University
+<!-- This is a comment.. Don't forged -->

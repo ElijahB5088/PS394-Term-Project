@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>4.2 Histogram: where does the interval sit? | Understanding Confidence Intervals</title>
+  <meta name="description" content="4.2 Histogram: where does the interval sit? | Understanding Confidence Intervals" />
+  <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="4.2 Histogram: where does the interval sit? | Understanding Confidence Intervals" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="4.2 Histogram: where does the interval sit? | Understanding Confidence Intervals" />
+  
+  
+  
+
+<meta name="author" content="Elijah Brooks &amp; Paul Shteinbok" />
+
+
+<meta name="date" content="2026-11-30" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="normal-demo.html"/>
+<link rel="next" href="bar-demo.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/pagedtable-1.1/css/pagedtable.css" rel="stylesheet" />
+<script src="libs/pagedtable-1.1/js/pagedtable.js"></script>
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+<script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> How to use this site</a></li>
+<li class="chapter" data-level="2" data-path="glossary.html"><a href="glossary.html"><i class="fa fa-check"></i><b>2</b> Glossary</a>
+<ul>
+<li class="chapter" data-level="2.1" data-path="the-big-idea.html"><a href="the-big-idea.html"><i class="fa fa-check"></i><b>2.1</b> The big idea</a>
+<ul>
+<li class="chapter" data-level="2.1.1" data-path="the-big-idea.html"><a href="the-big-idea.html#confidence-interval"><i class="fa fa-check"></i><b>2.1.1</b> Confidence Interval</a></li>
+<li class="chapter" data-level="2.1.2" data-path="the-big-idea.html"><a href="the-big-idea.html#confidence-level"><i class="fa fa-check"></i><b>2.1.2</b> Confidence Level</a></li>
+<li class="chapter" data-level="2.1.3" data-path="the-big-idea.html"><a href="the-big-idea.html#critical-value"><i class="fa fa-check"></i><b>2.1.3</b> Critical Value</a></li>
+<li class="chapter" data-level="2.1.4" data-path="the-big-idea.html"><a href="the-big-idea.html#margin-of-error"><i class="fa fa-check"></i><b>2.1.4</b> Margin of Error</a></li>
+</ul></li>
+<li class="chapter" data-level="2.2" data-path="populations-and-samples.html"><a href="populations-and-samples.html"><i class="fa fa-check"></i><b>2.2</b> Populations and samples</a>
+<ul>
+<li class="chapter" data-level="2.2.1" data-path="populations-and-samples.html"><a href="populations-and-samples.html#population"><i class="fa fa-check"></i><b>2.2.1</b> Population</a></li>
+<li class="chapter" data-level="2.2.2" data-path="populations-and-samples.html"><a href="populations-and-samples.html#sample"><i class="fa fa-check"></i><b>2.2.2</b> Sample</a></li>
+<li class="chapter" data-level="2.2.3" data-path="populations-and-samples.html"><a href="populations-and-samples.html#parameter"><i class="fa fa-check"></i><b>2.2.3</b> Parameter</a></li>
+<li class="chapter" data-level="2.2.4" data-path="populations-and-samples.html"><a href="populations-and-samples.html#statistic"><i class="fa fa-check"></i><b>2.2.4</b> Statistic</a></li>
+<li class="chapter" data-level="2.2.5" data-path="populations-and-samples.html"><a href="populations-and-samples.html#inferential-statistics"><i class="fa fa-check"></i><b>2.2.5</b> Inferential statistics</a></li>
+<li class="chapter" data-level="2.2.6" data-path="populations-and-samples.html"><a href="populations-and-samples.html#sample-mean"><i class="fa fa-check"></i><b>2.2.6</b> Sample mean</a></li>
+<li class="chapter" data-level="2.2.7" data-path="populations-and-samples.html"><a href="populations-and-samples.html#standard-deviation"><i class="fa fa-check"></i><b>2.2.7</b> Standard deviation</a></li>
+</ul></li>
+<li class="chapter" data-level="2.3" data-path="sampling-distributions.html"><a href="sampling-distributions.html"><i class="fa fa-check"></i><b>2.3</b> Sampling distributions</a>
+<ul>
+<li class="chapter" data-level="2.3.1" data-path="sampling-distributions.html"><a href="sampling-distributions.html#sampling-distribution"><i class="fa fa-check"></i><b>2.3.1</b> Sampling distribution</a></li>
+<li class="chapter" data-level="2.3.2" data-path="sampling-distributions.html"><a href="sampling-distributions.html#standard-error"><i class="fa fa-check"></i><b>2.3.2</b> Standard error</a></li>
+<li class="chapter" data-level="2.3.3" data-path="sampling-distributions.html"><a href="sampling-distributions.html#sampling-vs-sample-mean"><i class="fa fa-check"></i><b>2.3.3</b> Sampling distribution vs. sample mean</a></li>
+<li class="chapter" data-level="2.3.4" data-path="sampling-distributions.html"><a href="sampling-distributions.html#distribution"><i class="fa fa-check"></i><b>2.3.4</b> Distribution</a></li>
+<li class="chapter" data-level="2.3.5" data-path="sampling-distributions.html"><a href="sampling-distributions.html#normal-distribution"><i class="fa fa-check"></i><b>2.3.5</b> Normal distribution</a></li>
+</ul></li>
+<li class="chapter" data-level="2.4" data-path="reading-graphs.html"><a href="reading-graphs.html"><i class="fa fa-check"></i><b>2.4</b> Reading graphs</a>
+<ul>
+<li class="chapter" data-level="2.4.1" data-path="reading-graphs.html"><a href="reading-graphs.html#histogram"><i class="fa fa-check"></i><b>2.4.1</b> Histogram</a></li>
+<li class="chapter" data-level="2.4.2" data-path="reading-graphs.html"><a href="reading-graphs.html#bar-chart"><i class="fa fa-check"></i><b>2.4.2</b> Bar Chart</a></li>
+<li class="chapter" data-level="2.4.3" data-path="reading-graphs.html"><a href="reading-graphs.html#error-bars"><i class="fa fa-check"></i><b>2.4.3</b> Error Bars</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="3" data-path="misconceptions.html"><a href="misconceptions.html"><i class="fa fa-check"></i><b>3</b> Common Misconceptions</a>
+<ul>
+<li class="chapter" data-level="3.0.1" data-path="misconceptions.html"><a href="misconceptions.html#fundamental-confidence-fallacy"><i class="fa fa-check"></i><b>3.0.1</b> Fundamental Confidence Fallacy</a></li>
+<li class="chapter" data-level="3.0.2" data-path="misconceptions.html"><a href="misconceptions.html#precision-fallacy"><i class="fa fa-check"></i><b>3.0.2</b> Precision Fallacy</a></li>
+<li class="chapter" data-level="3.0.3" data-path="misconceptions.html"><a href="misconceptions.html#likelihood-fallacy"><i class="fa fa-check"></i><b>3.0.3</b> Likelihood Fallacy</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="interactive.html"><a href="interactive.html"><i class="fa fa-check"></i><b>4</b> Interactive graphs</a>
+<ul>
+<li class="chapter" data-level="4.1" data-path="normal-demo.html"><a href="normal-demo.html"><i class="fa fa-check"></i><b>4.1</b> Normal distribution: what the confidence level covers</a></li>
+<li class="chapter" data-level="4.2" data-path="histogram-demo.html"><a href="histogram-demo.html"><i class="fa fa-check"></i><b>4.2</b> Histogram: where does the interval sit?</a></li>
+<li class="chapter" data-level="4.3" data-path="bar-demo.html"><a href="bar-demo.html"><i class="fa fa-check"></i><b>4.3</b> Bar chart: comparing two groups</a></li>
+</ul></li>
+<li class="chapter" data-level="5" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i><b>5</b> References</a></li>
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Understanding Confidence Intervals</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="histogram-demo" class="section level2 hasAnchor" number="4.2">
+<h2><span class="header-section-number">4.2</span> Histogram: where does the interval sit?<a href="histogram-demo.html#histogram-demo" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>This is a <span style="background-color:#fff3a3;"><a href="glossary.html#histogram">histogram</a></span> of exam scores from one sample of 40 students. The purple line is the <span style="background-color:#fff3a3;"><a href="glossary.html#sample-mean">sample mean</a></span>, and the shaded band is the confidence interval for the mean.</p>
+<div id="htmlwidget-642a8e46eaf768d881fb" style="width:672px;height:460px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-642a8e46eaf768d881fb">{"x":{"visdat":{"578845426eee":["function () ","plotlyVisDat"]},"cur_data":"578845426eee","attrs":{"578845426eee":{"x":[77.599999999999994,80,76.200000000000003,75.599999999999994,83.900000000000006,72.200000000000003,78.200000000000003,75.599999999999994,72.099999999999994,78.400000000000006,62.100000000000001,83.400000000000006,76.799999999999997,85.200000000000003,81.400000000000006,81.099999999999994,66.700000000000003,87.099999999999994,77.5,72.400000000000006,90.200000000000003,85.5,95.700000000000003,58.600000000000001,66.900000000000006,50,61.100000000000001,67.799999999999997,61.899999999999999,76.099999999999994,64.400000000000006,67.5,68.200000000000003,65.200000000000003,71,57.5,88.299999999999997,57.200000000000003,66.099999999999994,63.700000000000003],"nbinsx":12,"marker":{"color":"#bdbdbd","line":{"color":"white","width":1}},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"histogram"}},"layout":{"height":460,"margin":{"b":40,"l":60,"t":25,"r":10},"title":{"text":"95% confidence interval for the mean: 69.9 to 76.5"},"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":69.861935335509003,"x1":76.458064664491005,"y0":0,"y1":1,"fillcolor":"rgba(123,45,142,0.25)","line":{"width":0}},{"type":"line","xref":"x","yref":"paper","x0":73.159999999999997,"x1":73.159999999999997,"y0":0,"y1":1,"line":{"color":"#7b2d8e","width":3}}],"xaxis":{"domain":[0,1],"automargin":true,"title":"Exam score"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Number of students"},"sliders":[{"active":5,"currentvalue":{"prefix":"Confidence level: ","font":{"size":16}},"pad":{"t":50},"steps":[{"method":"relayout","label":"50%","args":[{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":72.049879924313885,"x1":74.270120075686108,"y0":0,"y1":1,"fillcolor":"rgba(123,45,142,0.25)","line":{"width":0}},{"type":"line","xref":"x","yref":"paper","x0":73.159999999999997,"x1":73.159999999999997,"y0":0,"y1":1,"line":{"color":"#7b2d8e","width":3}}],"title.text":"50% confidence interval for the mean: 72.0 to 74.3"}]},{"method":"relayout","label":"60%","args":[{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":71.772522213267507,"x1":74.547477786732486,"y0":0,"y1":1,"fillcolor":"rgba(123,45,142,0.25)","line":{"width":0}},{"type":"line","xref":"x","yref":"paper","x0":73.159999999999997,"x1":73.159999999999997,"y0":0,"y1":1,"line":{"color":"#7b2d8e","width":3}}],"title.text":"60% confidence interval for the mean: 71.8 to 74.5"}]},{"method":"relayout","label":"70%","args":[{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":71.447288784133917,"x1":74.872711215866076,"y0":0,"y1":1,"fillcolor":"rgba(123,45,142,0.25)","line":{"width":0}},{"type":"line","xref":"x","yref":"paper","x0":73.159999999999997,"x1":73.159999999999997,"y0":0,"y1":1,"line":{"color":"#7b2d8e","width":3}}],"title.text":"70% confidence interval for the mean: 71.4 to 74.9"}]},{"method":"relayout","label":"80%","args":[{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":71.034374022344153,"x1":75.285625977655855,"y0":0,"y1":1,"fillcolor":"rgba(123,45,142,0.25)","line":{"width":0}},{"type":"line","xref":"x","yref":"paper","x0":73.159999999999997,"x1":73.159999999999997,"y0":0,"y1":1,"line":{"color":"#7b2d8e","width":3}}],"title.text":"80% confidence interval for the mean: 71.0 to 75.3"}]},{"method":"relayout","label":"90%","args":[{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":70.412755204490281,"x1":75.907244795509726,"y0":0,"y1":1,"fillcolor":"rgba(123,45,142,0.25)","line":{"width":0}},{"type":"line","xref":"x","yref":"paper","x0":73.159999999999997,"x1":73.159999999999997,"y0":0,"y1":1,"line":{"color":"#7b2d8e","width":3}}],"title.text":"90% confidence interval for the mean: 70.4 to 75.9"}]},{"method":"relayout","label":"95%","args":[{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":69.861935335509003,"x1":76.458064664491005,"y0":0,"y1":1,"fillcolor":"rgba(123,45,142,0.25)","line":{"width":0}},{"type":"line","xref":"x","yref":"paper","x0":73.159999999999997,"x1":73.159999999999997,"y0":0,"y1":1,"line":{"color":"#7b2d8e","width":3}}],"title.text":"95% confidence interval for the mean: 69.9 to 76.5"}]},{"method":"relayout","label":"99%","args":[{"shapes":[{"type":"rect","xref":"x","yref":"paper","x0":68.744657697031315,"x1":77.575342302968679,"y0":0,"y1":1,"fillcolor":"rgba(123,45,142,0.25)","line":{"width":0}},{"type":"line","xref":"x","yref":"paper","x0":73.159999999999997,"x1":73.159999999999997,"y0":0,"y1":1,"line":{"color":"#7b2d8e","width":3}}],"title.text":"99% confidence interval for the mean: 68.7 to 77.6"}]}]}],"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displayModeBar":false},"data":[{"x":[77.599999999999994,80,76.200000000000003,75.599999999999994,83.900000000000006,72.200000000000003,78.200000000000003,75.599999999999994,72.099999999999994,78.400000000000006,62.100000000000001,83.400000000000006,76.799999999999997,85.200000000000003,81.400000000000006,81.099999999999994,66.700000000000003,87.099999999999994,77.5,72.400000000000006,90.200000000000003,85.5,95.700000000000003,58.600000000000001,66.900000000000006,50,61.100000000000001,67.799999999999997,61.899999999999999,76.099999999999994,64.400000000000006,67.5,68.200000000000003,65.200000000000003,71,57.5,88.299999999999997,57.200000000000003,66.099999999999994,63.700000000000003],"nbinsx":12,"marker":{"color":"#bdbdbd","line":{"color":"white","width":1}},"type":"histogram","error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<div class="try-it">
+<p><strong>Try it:</strong> Move the slider from 50% to 99%. What happens to the width of the band? Then compare the band with the spread of the bars. Does the interval cover most of the scores?</p>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="normal-demo.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="bar-demo.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": null,
+    "text": null
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": null,
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>
