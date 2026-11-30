@@ -4,18 +4,18 @@
 
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <title>3 Common Misconceptions | Understanding Confidence Intervals</title>
-  <meta name="description" content="3 Common Misconceptions | Understanding Confidence Intervals" />
+  <title>3 Common misconceptions | Understanding Confidence Intervals</title>
+  <meta name="description" content="3 Common misconceptions | Understanding Confidence Intervals" />
   <meta name="generator" content="bookdown 0.48 and GitBook 2.6.7" />
 
-  <meta property="og:title" content="3 Common Misconceptions | Understanding Confidence Intervals" />
+  <meta property="og:title" content="3 Common misconceptions | Understanding Confidence Intervals" />
   <meta property="og:type" content="book" />
   
   
   
 
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="3 Common Misconceptions | Understanding Confidence Intervals" />
+  <meta name="twitter:title" content="3 Common misconceptions | Understanding Confidence Intervals" />
   
   
   
@@ -52,7 +52,6 @@
 <link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
 <link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
 <script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
-<link href="libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
 <script src="libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
 <script src="libs/plotly-binding-4.12.1/plotly.js"></script>
 <script src="libs/typedarray-0.1/typedarray.min.js"></script>
@@ -85,7 +84,7 @@
 <ul>
 <li class="chapter" data-level="2.1" data-path="glossary.html"><a href="glossary.html#the-big-idea"><i class="fa fa-check"></i><b>2.1</b> The big idea</a>
 <ul>
-<li class="chapter" data-level="2.1.1" data-path="glossary.html"><a href="glossary.html#confidence-interval"><i class="fa fa-check"></i><b>2.1.1</b> Confidence Interval</a></li>
+<li class="chapter" data-level="2.1.1" data-path="glossary.html"><a href="glossary.html#confidence-interval"><i class="fa fa-check"></i><b>2.1.1</b> Confidence interval</a></li>
 <li class="chapter" data-level="2.1.2" data-path="glossary.html"><a href="glossary.html#confidence-level"><i class="fa fa-check"></i><b>2.1.2</b> Confidence Level</a></li>
 <li class="chapter" data-level="2.1.3" data-path="glossary.html"><a href="glossary.html#critical-value"><i class="fa fa-check"></i><b>2.1.3</b> Critical Value</a></li>
 <li class="chapter" data-level="2.1.4" data-path="glossary.html"><a href="glossary.html#margin-of-error"><i class="fa fa-check"></i><b>2.1.4</b> Margin of Error</a></li>
@@ -115,14 +114,17 @@
 <li class="chapter" data-level="2.4.3" data-path="glossary.html"><a href="glossary.html#error-bars"><i class="fa fa-check"></i><b>2.4.3</b> Error Bars</a></li>
 </ul></li>
 </ul></li>
-<li class="chapter" data-level="3" data-path="misconceptions.html"><a href="misconceptions.html"><i class="fa fa-check"></i><b>3</b> Common Misconceptions</a>
+<li class="chapter" data-level="3" data-path="misconceptions.html"><a href="misconceptions.html"><i class="fa fa-check"></i><b>3</b> Common misconceptions</a></li>
+<li class="chapter" data-level="4" data-path="interactive.html"><a href="interactive.html"><i class="fa fa-check"></i><b>4</b> Interactive graphs</a>
 <ul>
-<li class="chapter" data-level="3.0.1" data-path="misconceptions.html"><a href="misconceptions.html#fundamental-confidence-fallacy"><i class="fa fa-check"></i><b>3.0.1</b> Fundamental Confidence Fallacy</a></li>
-<li class="chapter" data-level="3.0.2" data-path="misconceptions.html"><a href="misconceptions.html#precision-fallacy"><i class="fa fa-check"></i><b>3.0.2</b> Precision Fallacy</a></li>
-<li class="chapter" data-level="3.0.3" data-path="misconceptions.html"><a href="misconceptions.html#likelihood-fallacy"><i class="fa fa-check"></i><b>3.0.3</b> Likelihood Fallacy</a></li>
+<li class="chapter" data-level="4.1" data-path="interactive.html"><a href="interactive.html#normal-demo"><i class="fa fa-check"></i><b>4.1</b> Normal distribution: what the confidence level covers</a></li>
+<li class="chapter" data-level="4.2" data-path="interactive.html"><a href="interactive.html#histogram-demo"><i class="fa fa-check"></i><b>4.2</b> Histogram: where does the interval sit?</a></li>
+<li class="chapter" data-level="4.3" data-path="interactive.html"><a href="interactive.html#bar-demo"><i class="fa fa-check"></i><b>4.3</b> Bar chart: comparing two groups</a></li>
 </ul></li>
-<li class="chapter" data-level="4" data-path="interactive.html"><a href="interactive.html"><i class="fa fa-check"></i><b>4</b> Interactive graphs</a></li>
-<li class="chapter" data-level="5" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i><b>5</b> References</a></li>
+<li class="chapter" data-level="5" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i><b>5</b> References</a>
+<ul>
+<li class="chapter" data-level="5.1" data-path="references.html"><a href="references.html#section"><i class="fa fa-check"></i><b>5.1</b> </a></li>
+</ul></li>
 </ul>
 
       </nav>
@@ -141,39 +143,9 @@
 
             <section class="normal" id="section-">
 <div id="misconceptions" class="section level1 hasAnchor" number="3">
-<h1><span class="header-section-number">3</span> Common Misconceptions<a href="misconceptions.html#misconceptions" class="anchor-section" aria-label="Anchor link to header"></a></h1>
-<p>As we can see in the definition, <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence intervals</a></span> are a deceptively un-intuitive, and a seemingly reasonable assumption of what they actually tell us in estimating population parameters can jeopardize the reality of their estimate.
-The common mistakes in interpreting a <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> can be described in the following fallacies.</p>
-<div id="fundamental-confidence-fallacy" class="section level3 hasAnchor" number="3.0.1">
-<h3><span class="header-section-number">3.0.1</span> Fundamental Confidence Fallacy<a href="misconceptions.html#fundamental-confidence-fallacy" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>“If the probability of a random interval containing the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span> is <span class="math inline">\(x\)</span>%, then the probability of a particular observed interval containing the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span> is also <span class="math inline">\(x\)</span>%”
-<strong>Rephrased</strong>, “we can have <span class="math inline">\(x\)</span>% confidence that the observed interval contains the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span>.”</p>
-<p><strong>The Reasoning:</strong> With a given sample, we can attain any of the possible confidence intervals. If 95% of all the possible confidence intervals contain the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span>, then it is the same as saying that we have a 95% chance that we have a confidence interval that <strong>does</strong> contain the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span>.</p>
-<p><strong>Where is the confusion?:</strong> An attribute of the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> is that it has a fixed and unchanging chance of containing the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span>. That chance will be consistent <strong>before</strong> and <strong>after</strong> the data is observed. The following example shows how this element of the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> runs counter to our probabilistic reasoning.</p>
-<p><strong><em>In Reality:</em></strong> The <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> is a frequentist estimate rather than a measure of the chance that the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> contains the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span>. The interval will either contain the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span> (1) or not contain the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span> (0).
-To illustrate the distinction between frequentist estimation and probability, see the “trivial Interval example from Morey et al.(2016).</p>
-<div id="the-trivial-interval" class="section level4 hasAnchor" number="3.0.1.1">
-<h4><span class="header-section-number">3.0.1.1</span> <em>The Trivial Interval:</em><a href="misconceptions.html#the-trivial-interval" class="anchor-section" aria-label="Anchor link to header"></a></h4>
-<p>“Consider the problem of estimating the mean of a continuous population with two independent observations, <span class="math inline">\(y_1\)</span> and <span class="math inline">\(y_2\)</span>. If <span class="math inline">\(y_1 &gt; y_2\)</span>, we construct an confidence interval that contains all real numbers <span class="math inline">\((−∞, ∞)\)</span>; otherwise, we construct an empty confidence interval. The first interval is guaranteed to include the true value; the second is guaranteed not to. It is obvious that before observing the data, there is a 50% probability that any sampled interval will contain the true mean. After observing the data, however, we know definitively whether the interval contains the true value. Applying the pre-data probability of 50% to the post-data situation, where we know for certain whether the interval contains the true value, would represent a basic reasoning failure” (Morey et al., 2016).</p>
-</div>
-</div>
-<div id="precision-fallacy" class="section level3 hasAnchor" number="3.0.2">
-<h3><span class="header-section-number">3.0.2</span> Precision Fallacy<a href="misconceptions.html#precision-fallacy" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>“The width of a <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> relates to the precision of our knowledge of the parameter.”
-<strong>Rephrased</strong>, “A narrower <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> corresponds to precise knowledge and a wider <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> corresponds to imprecise knowledge.”</p>
-<p><strong>Where is the confusion?:</strong> It seems intuitive to us that if a range of potential values is narrower, it means that we are more sure that each given value could be the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span>. After all, if there are less possible values for the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span> to be, it would mean that the margin of error is larger.</p>
-<p><strong><em>In Reality</em></strong> There is no necessary relationship between the size of the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> and the precision of an estimate. This misconception is once again rooted in a probabilistic understanding of the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span>. As we know, a <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> either will (1) or will not (0) contain the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span>. Since the width of the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> will not change the fact that the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span> either is or is not contained, the width will not change with the precision.
-<strong>In other words</strong>, the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span> either does or does not lie within the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span>, regardless of how wide or narrow the interval is.</p>
-</div>
-<div id="likelihood-fallacy" class="section level3 hasAnchor" number="3.0.3">
-<h3><span class="header-section-number">3.0.3</span> Likelihood Fallacy<a href="misconceptions.html#likelihood-fallacy" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>“The <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> will contain the more likely values of the parameter.”
-<strong>Rephrased</strong>, “the values within the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> are more likely to be the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span> than those outside the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span>.”</p>
-<p><strong>Where is the confusion?:</strong> We are used to expecting a range that will contain a target value being centered on and surrounding the target value, and would apply this assumption with <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence intervals</a></span>. However, this assumes that the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span> is in or near the center of the range.</p>
-<p><strong><em>In Reality:</em></strong> A <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> will have a fixed <em>average</em> probability of containing the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span>, but that does not necessarily mean that the values within the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> are significant or representative of the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span>.
-<strong>In other words</strong>, we do not have any idea of <em>where</em> within the <span style="background-color: #fff3a3;"><a href="glossary.html#confidence-interval">confidence interval</a></span> the <span style="background-color: #fff3a3;"><a href="glossary.html#parameter">parameter</a></span> is, only that it is <strong>within</strong> <span class="math inline">\(x\)</span>% of the intervals acquired. We thus do not know if it is closer to the center of the range or at one end of the range.</p>
+<h1><span class="header-section-number">3</span> Common misconceptions<a href="misconceptions.html#misconceptions" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p>Content coming soon. See the <a href="glossary.html#confidence-interval">confidence interval</a> definition.</p>
 
-</div>
 </div>
             </section>
 

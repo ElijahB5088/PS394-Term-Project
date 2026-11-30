@@ -30,4 +30,7 @@ the-trivial-interval
 precision-fallacy
 likelihood-fallacy
 interactive
+normal-demo
+histogram-demo
+bar-demo
 references
