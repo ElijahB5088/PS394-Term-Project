@@ -20,7 +20,14 @@ standard-error
 sampling-vs-sample-mean
 distribution
 normal-distribution
+reading-graphs
+histogram
+bar-chart
+error-bars
 misconceptions
 interactive
+normal-demo
+histogram-demo
+bar-demo
 references
 section
